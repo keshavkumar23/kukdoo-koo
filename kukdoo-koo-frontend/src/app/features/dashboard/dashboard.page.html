@@ -1,0 +1,20 @@
+<header class="hero">
+  <h1>{{ greeting() }}</h1>
+  <p>{{ today.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) }}</p>
+</header>
+
+<section class="cards" aria-label="Summary">
+  @for (card of cards; track card.label) {
+    <div class="card">
+      <mat-icon aria-hidden="true">{{ card.icon }}</mat-icon>
+      <span class="value">0</span>
+      <span class="label">{{ card.label }}</span>
+    </div>
+  }
+</section>
+
+<section class="empty">
+  <mat-icon aria-hidden="true">wb_twilight</mat-icon>
+  <h2>You're all set up</h2>
+  <p>Your tasks, Inbox and daily briefing will show up here.</p>
+</section>

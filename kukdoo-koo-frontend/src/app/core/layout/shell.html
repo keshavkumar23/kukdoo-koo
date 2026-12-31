@@ -1,0 +1,54 @@
+<mat-sidenav-container class="container">
+  <mat-sidenav
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+    [fixedInViewport]="isHandset()"
+    class="sidenav"
+  >
+    <a class="brand" routerLink="/dashboard" (click)="onNavigate()">
+      <kk-brand-logo [size]="36" />
+      <span class="brand-name">{{ appName }}</span>
+    </a>
+    <mat-nav-list aria-label="Main navigation">
+      @for (item of navItems; track item.path) {
+        <a
+          mat-list-item
+          [routerLink]="item.path"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [activated]="rla.isActive"
+          [attr.aria-current]="rla.isActive ? 'page' : null"
+          (click)="onNavigate()"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <mat-toolbar class="toolbar">
+      @if (isHandset()) {
+        <button mat-icon-button (click)="sidenav().toggle()" aria-label="Open navigation">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <kk-brand-logo [size]="28" />
+        <span class="brand-name">{{ appName }}</span>
+      }
+      <span class="spacer"></span>
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" [attr.aria-label]="'Account menu for ' + (user()?.displayName ?? '')">
+        <span class="avatar" aria-hidden="true">{{ initial() }}</span>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-header">{{ user()?.displayName }}</div>
+        <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>
+        <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon>Log out</button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <main class="main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

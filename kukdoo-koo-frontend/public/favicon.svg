@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="kukdoo-koo">
+  <style>
+    .head { fill: #1F2A37; } .eye { fill: #FFF8F1; }
+    @media (prefers-color-scheme: dark) { .head { fill: #F3EEE9; } .eye { fill: #1F2A37; } }
+  </style>
+  <g transform="translate(-3 4)">
+  <!-- Comb = three rising sun rays -->
+  <g stroke="#E8590C" stroke-width="6" stroke-linecap="round">
+    <line x1="27" y1="24" x2="18" y2="12"/>
+    <line x1="27" y1="24" x2="27" y2="8"/>
+    <line x1="27" y1="24" x2="36" y2="12"/>
+  </g>
+  <!-- Head -->
+  <circle class="head" cx="27" cy="36" r="15"/>
+  <!-- Beak -->
+  <path d="M40 30 L52 35 L40 40 Z" fill="#F5A524" stroke="#F5A524" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Wattle -->
+  <path d="M38 41 q4 0 4 5 q0 4 -4 4 q-3 0 -3 -4 z" fill="#E8590C"/>
+  <!-- Eye -->
+  <circle class="eye" cx="31" cy="32" r="2.6"/>
+  <!-- Morning call -->
+  <g fill="none" stroke="#E8590C" stroke-width="2.6" stroke-linecap="round">
+    <path d="M54 30 a7 7 0 0 1 0 11"/>
+    <path d="M58.5 26.5 a12 12 0 0 1 0 18"/>
+  </g>
+  </g>
+</svg>

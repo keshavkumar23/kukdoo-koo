@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>kukdoo-koo</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="kukdoo-koo: your personal productivity companion. Never miss a thing!">
+  <meta name="theme-color" content="#E8590C">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    /* Loading screen: shown until Angular renders <app-root>, then replaced automatically. */
+    .kk-splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+      background: #FFF8F1; color: #1F2A37; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .kk-splash img { width: 96px; height: 96px; animation: kk-rise 1.6s ease-in-out infinite; }
+    .kk-splash .kk-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kk-splash .kk-tag { font-size: 0.9rem; opacity: 0.7; }
+    @keyframes kk-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .kk-splash img { animation: none; } }
+    @media (prefers-color-scheme: dark) { .kk-splash { background: #141A22; color: #F3EEE9; } }
+  </style>
+</head>
+<body>
+  <app-root>
+    <div class="kk-splash" role="status" aria-live="polite">
+      <img src="brand/logo.svg" alt="">
+      <div class="kk-name">kukdoo-koo</div>
+      <div class="kk-tag">Your personal productivity companion</div>
+    </div>
+  </app-root>
+</body>
+</html>

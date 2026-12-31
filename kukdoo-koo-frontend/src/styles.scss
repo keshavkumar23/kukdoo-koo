@@ -1,0 +1,57 @@
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as brand;
+
+// Brand tokens (docs/architecture.md §11). Use these instead of hard-coded colours.
+:root {
+  --kk-sunrise: #e8590c;
+  --kk-ink: #1f2a37;
+  --kk-cream: #fff8f1;
+  --kk-leaf: #12866f;
+  --kk-priority-low: #64748b;
+  --kk-priority-medium: #2f6fed;
+  --kk-priority-high: #d97706;
+  --kk-priority-critical: #dc2626;
+  --kk-radius: 16px;
+}
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: brand.$primary-palette,
+      tertiary: brand.$tertiary-palette,
+    ),
+    typography: 'Inter Variable',
+    density: 0,
+  ));
+
+  @media (prefers-contrast: more) {
+    @include brand.high-contrast-overrides(color-scheme);
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+.kk-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

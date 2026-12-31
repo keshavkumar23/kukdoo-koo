@@ -1,0 +1,16 @@
+.page {
+  min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--kk-sunrise) 18%, transparent), transparent 60%),
+    var(--mat-sys-surface);
+}
+.card {
+  width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center;
+  padding: 36px 28px; border-radius: var(--kk-radius); box-sizing: border-box;
+  background: var(--mat-sys-surface-container-lowest); box-shadow: var(--mat-sys-level2);
+}
+h1 { margin: 12px 0 4px; font-size: 1.8rem; font-weight: 700; letter-spacing: -0.03em; }
+.tagline { margin: 0 0 24px; text-align: center; color: var(--mat-sys-on-surface-variant); }
+form { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.error { margin: 8px 0 0; color: var(--mat-sys-error); font-size: 0.9rem; }
+.submit { margin-top: 16px; height: 48px; }
+.submit mat-spinner { margin: 0 auto; }

@@ -1,0 +1,24 @@
+# Oracle Database Free for kukdoo-koo. Reads variables from ./.env
+# Start:  docker compose up -d      Logs: docker compose logs -f oracle
+name: kukdoo-koo
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    container_name: kukdoo-koo-oracle
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1521:1521"   # localhost only
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_SYS_PASSWORD:?set ORACLE_SYS_PASSWORD in .env}
+      APP_USER: ${KUKDOO_DB_USER:-KUKDOO_KOO}
+      APP_USER_PASSWORD: ${KUKDOO_DB_PASSWORD:?set KUKDOO_DB_PASSWORD in .env}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  oracle-data:

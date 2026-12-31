@@ -1,0 +1,17 @@
+.hero h1 { margin: 0; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; }
+.hero p { margin: 4px 0 24px; color: var(--mat-sys-on-surface-variant); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.card {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px;
+  padding: 16px; border-radius: var(--kk-radius); background: var(--mat-sys-surface-container);
+}
+.card mat-icon { grid-row: span 2; color: var(--kk-sunrise); }
+.value { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.label { font-size: 0.85rem; color: var(--mat-sys-on-surface-variant); }
+.empty {
+  margin-top: 32px; padding: 40px 24px; text-align: center; border-radius: var(--kk-radius);
+  border: 1px dashed var(--mat-sys-outline-variant);
+}
+.empty mat-icon { font-size: 40px; width: 40px; height: 40px; color: var(--kk-sunrise); }
+.empty h2 { margin: 8px 0 4px; font-size: 1.2rem; }
+.empty p { margin: 0; color: var(--mat-sys-on-surface-variant); }
