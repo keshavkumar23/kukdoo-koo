@@ -713,7 +713,7 @@ kukdoo-koo/
 └── kukdoo-koo-frontend/
     ├── package.json, yarn.lock, .yarnrc.yml, angular.json, ngsw-config.json
     ├── proxy.conf.json          /api → localhost:8080
-    ├── public/                  icons, manifest.webmanifest, logo.svg
+    ├── public/                  icons, manifest.webmanifest, brand/logo.png, favicon.png
     └── src/
         ├── environments/
         ├── styles/              (theme tokens, Material 3 theme)
@@ -779,14 +779,14 @@ Each phase ends with passing tests, updated docs, and your sign-off before the n
 
 ## 11. Branding
 
-**Concept:** a minimal rooster head in profile, built from simple geometric shapes. The comb doubles as **three rising sun rays** ("morning call"), and a small sound-wave mark at the beak stands for the reminder call. Flat, two colours, legible at 16 px.
+**Concept:** a bold, determined red rooster face with a tall comb and a yellow beak, made from an image you supplied *(replaced the original geometric rooster on 2026-12-31)*. The files are transparent PNGs, `public/brand/logo.png` (512 px) and `public/favicon.png` (64 px), and the same artwork is used in light and dark mode.
 
 **Palette (proposal; contrast gets verified to WCAG AA in Phase 2):**
 
 | Token | Hex | Use |
 |---|---|---|
-| Sunrise (primary) | `#E8590C` | brand, primary buttons, logo comb |
-| Ink (neutral dark) | `#1F2A37` | text, logo body, dark-mode surfaces |
+| Sunrise (primary) | `#E8590C` | brand, primary buttons |
+| Ink (neutral dark) | `#1F2A37` | text, dark-mode surfaces |
 | Dawn cream | `#FFF8F1` | light background |
 | Leaf (success) | `#12866F` | completed |
 | Priority Low / Med / High / Critical | `#64748B` / `#2F6FED` / `#D97706` / `#DC2626` | priority indicators (each paired with an icon or label, never colour alone) |
