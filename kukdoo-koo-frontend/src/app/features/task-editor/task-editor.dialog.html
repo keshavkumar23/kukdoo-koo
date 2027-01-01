@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>{{ task ? 'Edit task' : 'New task' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" maxlength="500" autocomplete="off" required cdkFocusInitial />
+      @if (form.controls.title.invalid) {
+        <mat-error>Give the task a title</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" formControlName="scheduledDate" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Time</mat-label>
+        <input matInput type="time" formControlName="scheduledTime" />
+        @if (form.controls.scheduledTime.hasError('needsDate')) {
+          <mat-error>Pick a date too</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority">
+          @for (p of priorities; track p.value) {
+            <mat-option [value]="p.value">{{ p.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="categoryId">
+          <mat-option value="">None</mat-option>
+          @for (c of categories(); track c.id) {
+            <mat-option [value]="c.id">{{ c.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="2" maxlength="20000"></textarea>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Notes</mat-label>
+      <textarea matInput formControlName="notes" rows="2" maxlength="20000"></textarea>
+    </mat-form-field>
+
+    @if (errorMessage(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ task ? 'Save' : 'Add task' }}</button>
+  </mat-dialog-actions>
+</form>

@@ -37,6 +37,7 @@
         <span class="brand-name">{{ appName }}</span>
       }
       <span class="spacer"></span>
+      <button mat-flat-button (click)="actions.openEditor()"><mat-icon>add</mat-icon>Add task</button>
       <button mat-icon-button [matMenuTriggerFor]="userMenu" [attr.aria-label]="'Account menu for ' + (user()?.displayName ?? '')">
         <span class="avatar" aria-hidden="true">{{ initial() }}</span>
       </button>

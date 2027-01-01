@@ -20,7 +20,7 @@ First start with an empty database needs both variables in `.env`.
 The database isn't up yet or the URL is wrong. Wait for `docker compose ps` to show healthy, and check that `KUKDOO_DB_URL` uses service `FREEPDB1`.
 
 ### Backend: `ORA-01017 invalid username/password`
-The container creates the `KUKDOO_KOO` user only the **first** time the volume is initialised. If you changed `KUKDOO_DB_PASSWORD` afterwards, either change it back, or reset the volume (deletes data): `docker compose down -v && docker compose up -d`.
+Usually `.env` was replaced (for example by copying `.env.example` over it) or `KUKDOO_DB_PASSWORD` was edited. The container creates the `KUKDOO_KOO` user only the **first** time the volume is initialised. If you changed `KUKDOO_DB_PASSWORD` afterwards, either change it back, or reset the volume (deletes data): `docker compose down -v && docker compose up -d`.
 
 ### Backend: Hibernate `Schema-validation: missing column/table`
 An entity changed without a matching Flyway migration. Add `V<n>__….sql`; never edit applied migrations.

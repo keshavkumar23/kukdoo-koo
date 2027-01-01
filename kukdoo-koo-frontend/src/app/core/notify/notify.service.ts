@@ -10,6 +10,10 @@ export class NotifyService {
     this.snackBar.open(message, 'OK', { duration: 4000 });
   }
 
+  undoable(message: string, undo: () => void): void {
+    this.snackBar.open(message, 'Undo', { duration: 7000 }).onAction().subscribe(undo);
+  }
+
   error(message: string): void {
     this.snackBar.open(message, 'Dismiss', { duration: 6000, politeness: 'assertive' });
   }

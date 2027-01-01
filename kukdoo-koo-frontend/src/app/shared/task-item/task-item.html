@@ -1,0 +1,67 @@
+@let t = task();
+<button
+  mat-icon-button
+  class="check"
+  [class.done]="t.status === 'COMPLETED'"
+  [disabled]="t.status === 'INBOX'"
+  (click)="t.status === 'PENDING' ? actions.complete(t) : actions.reopen(t)"
+  [attr.aria-label]="(t.status === 'PENDING' ? 'Complete ' : 'Reopen ') + t.title"
+>
+  <mat-icon>{{ checkIcon() }}</mat-icon>
+</button>
+
+<div class="body">
+  @if (open()) {
+    <button class="title" type="button" (click)="actions.openEditor({ task: t })">{{ t.title }}</button>
+  } @else {
+    <span class="title closed">{{ t.title }}</span>
+  }
+  <div class="meta">
+    @if (closedLabel(); as label) {
+      <span>{{ label }}</span>
+    }
+    @if (schedule(); as label) {
+      <span [class.late]="t.overdue"><mat-icon aria-hidden="true">event</mat-icon>{{ label }}</span>
+    }
+    @if (t.overdue) {
+      <span class="badge late">Overdue</span>
+    }
+    @if (t.carriedForward) {
+      <span class="badge">Carried forward</span>
+    }
+    @if (t.repeatedlyPostponed) {
+      <span class="badge">Postponed {{ t.postponeCount }} times</span>
+    }
+    @if (priority(); as p) {
+      <span [class]="'priority ' + p.value.toLowerCase()">
+        <mat-icon aria-hidden="true">{{ p.icon }}</mat-icon>{{ p.label }}
+      </span>
+    }
+    @if (t.category; as c) {
+      <span><i class="dot" [style.background]="c.color"></i>{{ c.name }}</span>
+    }
+  </div>
+  @if (t.resolutionReason) {
+    <p class="reason">{{ t.resolutionReason }}</p>
+  }
+</div>
+
+<button mat-icon-button [matMenuTriggerFor]="menu" [attr.aria-label]="'More actions for ' + t.title">
+  <mat-icon>more_vert</mat-icon>
+</button>
+<mat-menu #menu="matMenu" xPosition="before">
+  @if (open()) {
+    <button mat-menu-item (click)="actions.openEditor({ task: t })"><mat-icon>edit</mat-icon>Edit</button>
+  }
+  @if (t.status === 'PENDING') {
+    <button mat-menu-item (click)="actions.reschedule(t)"><mat-icon>event_repeat</mat-icon>Reschedule</button>
+    <button mat-menu-item (click)="actions.notRequired(t)"><mat-icon>do_not_disturb_on</mat-icon>Not required</button>
+  }
+  @if (open()) {
+    <button mat-menu-item (click)="actions.cancel(t)"><mat-icon>cancel</mat-icon>Cancel task</button>
+  } @else {
+    <button mat-menu-item (click)="actions.reopen(t)"><mat-icon>undo</mat-icon>Reopen</button>
+  }
+  <button mat-menu-item (click)="actions.duplicate(t)"><mat-icon>content_copy</mat-icon>Duplicate</button>
+  <button mat-menu-item (click)="actions.delete(t)"><mat-icon>delete</mat-icon>Delete</button>
+</mat-menu>

@@ -13,8 +13,9 @@ A personal task manager and smart reminder app: capture anything instantly (typi
 ## Status
 
 - ✅ Phase 1: Architecture and planning
-- ✅ **Phase 2: Project setup**: Oracle Free container, Spring Boot API with Flyway schema and single-user login, Angular app with branding, navigation shell, login and dashboard
-- ⏭️ Phase 3: Core task management
+- ✅ Phase 2: Project setup: Oracle Free container, Spring Boot API with Flyway schema and single-user login, Angular app with branding, navigation shell, login and dashboard
+- ✅ **Phase 3: Core task management**: create, edit, complete, reschedule, duplicate and delete tasks, categories, dashboard, task views, filters, search and history records
+- ⏭️ Phase 4: Quick-capture Inbox
 
 Quick start: see [docs/setup.md](docs/setup.md).
 

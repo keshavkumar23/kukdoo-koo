@@ -1,0 +1,31 @@
+:host {
+  display: flex; align-items: flex-start; gap: 4px; padding: 6px 4px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.check { color: var(--mat-sys-on-surface-variant); }
+.check.done { color: var(--kk-leaf); }
+.body { flex: 1; min-width: 0; padding: 10px 0 6px; }
+.title {
+  display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font: inherit; font-weight: 500; color: inherit; overflow-wrap: anywhere;
+}
+button.title:hover { text-decoration: underline; }
+.title:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; border-radius: 4px; }
+.title.closed { cursor: default; text-decoration: line-through; color: var(--mat-sys-on-surface-variant); }
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px;
+  font-size: 0.82rem; color: var(--mat-sys-on-surface-variant);
+}
+.meta span { display: inline-flex; align-items: center; gap: 4px; }
+.meta mat-icon { width: 16px; height: 16px; font-size: 16px; }
+.meta .late { color: var(--mat-sys-error); }
+.badge { padding: 1px 8px; border-radius: 999px; background: var(--mat-sys-surface-container-high); }
+.badge.late { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container) !important; }
+/* The icon carries the colour; the label stays in the readable text colour in both themes. */
+.priority mat-icon { color: var(--kk-priority-medium); }
+.priority.low mat-icon { color: var(--kk-priority-low); }
+.priority.high mat-icon { color: var(--kk-priority-high); }
+.priority.critical mat-icon { color: var(--kk-priority-critical); }
+.priority.critical { font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+.reason { margin: 4px 0 0; font-size: 0.85rem; font-style: italic; color: var(--mat-sys-on-surface-variant); overflow-wrap: anywhere; }

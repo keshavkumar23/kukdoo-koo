@@ -1,20 +1,52 @@
 <header class="hero">
   <h1>{{ greeting() }}</h1>
-  <p>{{ today.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) }}</p>
+  <p>{{ todayText() }}</p>
 </header>
 
 <section class="cards" aria-label="Summary">
-  @for (card of cards; track card.label) {
-    <div class="card">
+  @for (card of cards; track card.key) {
+    <a class="card" [routerLink]="card.link" [queryParams]="card.params">
       <mat-icon aria-hidden="true">{{ card.icon }}</mat-icon>
-      <span class="value">0</span>
+      <span class="value">{{ data.value()?.summary?.[card.key] ?? '–' }}</span>
       <span class="label">{{ card.label }}</span>
-    </div>
+    </a>
   }
 </section>
 
-<section class="empty">
-  <mat-icon aria-hidden="true">wb_twilight</mat-icon>
-  <h2>You're all set up</h2>
-  <p>Your tasks, Inbox and daily briefing will show up here.</p>
-</section>
+<kk-task-filter-bar [showStatus]="true" (filtersChange)="search($event)" />
+
+@if (data.error(); as message) {
+  <section class="empty" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>{{ message }}</p>
+    <button mat-stroked-button (click)="data.reload()">Try again</button>
+  </section>
+} @else if (data.value()) {
+  @for (s of visibleSections(); track s.key) {
+    <section class="section" [attr.aria-labelledby]="'section-' + s.key">
+      <div class="section-head">
+        <h2 [id]="'section-' + s.key">{{ s.title }} <span class="total">{{ s.section.total }}</span></h2>
+        @if (s.section.total > s.section.items.length) {
+          <a [routerLink]="s.link">View all</a>
+        }
+      </div>
+      @if (s.section.items.length) {
+        <ul class="kk-task-list">
+          @for (task of s.section.items; track task.id) {
+            <li><kk-task-item [task]="task" /></li>
+          }
+        </ul>
+      } @else {
+        <p class="none">Nothing planned for today.</p>
+      }
+    </section>
+  }
+  @if (isEmpty()) {
+    <section class="empty">
+      <mat-icon aria-hidden="true">wb_twilight</mat-icon>
+      <h2>A fresh start</h2>
+      <p>Add your first task and it will show up here.</p>
+      <button mat-flat-button (click)="actions.openEditor()"><mat-icon>add</mat-icon>Add task</button>
+    </section>
+  }
+}

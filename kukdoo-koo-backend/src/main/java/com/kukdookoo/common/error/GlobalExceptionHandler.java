@@ -1,12 +1,20 @@
 package com.kukdookoo.common.error;
 
+import com.kukdookoo.task.TaskVersionConflictException;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /**
@@ -28,6 +36,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.CONFLICT, "Conflict", ex.getMessage());
     }
 
+    /** 409 plus the server's current copy, so the client can show or merge it. */
+    @ExceptionHandler(TaskVersionConflictException.class)
+    ProblemDetail staleTask(TaskVersionConflictException ex) {
+        var pd = problem(HttpStatus.CONFLICT, "Conflict", ex.getMessage());
+        pd.setProperty("current", ex.getCurrent());
+        return pd;
+    }
+
+    /** Two requests raced past the service checks and the database constraint caught it. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail constraint(DataIntegrityViolationException ex) {
+        log.warn("Constraint violation", ex);
+        return problem(HttpStatus.CONFLICT, "Conflict", "That change conflicts with existing data. Reload and try again.");
+    }
+
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     ProblemDetail staleVersion(ObjectOptimisticLockingFailureException ex) {
         return problem(HttpStatus.CONFLICT, "Conflict", "This item was changed elsewhere. Reload and try again.");
@@ -42,6 +65,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail unexpected(Exception ex) {
         log.error("Unhandled error", ex);
         return problem(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", "An unexpected error occurred.");
+    }
+
+    /** Names the fields that failed instead of the generic "Invalid request content." */
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ex.getBody().setDetail(ex.getBindingResult().getFieldErrors().stream()
+                .map(e -> e.getField() + " " + e.getDefaultMessage())
+                .sorted()
+                .collect(Collectors.joining("; ")));
+        return super.handleMethodArgumentNotValid(ex, headers, status, request);
     }
 
     private static ProblemDetail problem(HttpStatus status, String title, String detail) {

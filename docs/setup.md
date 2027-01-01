@@ -6,11 +6,11 @@ Everything runs on your machine: Oracle Database Free in a container, the Spring
 
 | Tool | Version used | Install |
 |---|---|---|
-| macOS on Apple Silicon | 26.x | (Intel and Linux work too; use the same commands) |
+| macOS on Apple Silicon | 26.x | (Intel Macs and Linux work too; see the note in step 3) |
 | Homebrew | any | https://brew.sh |
 | JDK | 25 or newer (27 is installed) | `brew install openjdk@25` if you need one |
 | Node.js | 26 | already installed |
-| Corepack | 0.36 (global) | provides `yarn` and honours the `packageManager` field (Yarn 4.19) |
+| Corepack | 0.36 (global) | `npm i -g corepack && corepack enable`; provides `yarn` and honours the `packageManager` field (Yarn 4.19) |
 | Colima + Docker CLI + Compose | Colima 0.x, Compose 5.x | `brew install colima docker docker-compose` |
 
 You don't need a global Maven. The backend ships the Maven Wrapper (`./mvnw`).
@@ -25,11 +25,21 @@ Testcontainers needs to find the Colima socket (already done on this machine): `
 docker.host=unix:///Users/<you>/.colima/default/docker.sock
 ```
 
-## 2. Configuration
+## 2. Get the code and create `.env` (first time only)
 
 ```bash
+git clone <your-repository-url> kukdoo-koo     # skip if you already have the folder
 cd kukdoo-koo
-cp .env.example .env      # already created with random secrets on this machine
+cp -n .env.example .env                        # -n: never overwrites an existing .env
+```
+
+**If you already have a `.env`, leave it alone.** The database keeps the password it was first created with, so replacing `.env` locks the backend out (`ORA-01017`, see [troubleshooting.md](troubleshooting.md)).
+
+In a new `.env`, replace every `change-me` value **before** starting the database for the first time:
+
+```bash
+openssl rand -hex 12      # run once for each password
+openssl rand -hex 32      # KUKDOO_REMEMBER_ME_KEY (needs at least 32 characters)
 ```
 
 `.env` is git-ignored. Both `compose.yaml` and the backend (`spring.config.import`) read it.
@@ -50,6 +60,7 @@ cp .env.example .env      # already created with random secrets on this machine
 ```bash
 # 1) Container runtime (after a reboot)
 colima start --cpu 4 --memory 6 --vm-type vz --arch aarch64
+#    Intel Mac: colima start --cpu 4 --memory 6      Linux: Docker runs natively, skip Colima
 
 # 2) Database (first start takes about 1 minute; data persists in the `oracle-data` volume)
 cd kukdoo-koo
@@ -78,6 +89,13 @@ cd kukdoo-koo-frontend && yarn test:ci      # Vitest unit tests
 ```
 
 Backend integration tests use Testcontainers with the same `gvenzl/oracle-free:23-slim-faststart` image. They need about 2.5 GB of free VM memory on top of the dev database, which is why Colima runs with 6 GB.
+
+To try the app on an empty, throwaway database without touching your own data (stop the normal backend first):
+
+```bash
+cd kukdoo-koo-backend
+TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock ./mvnw spring-boot:test-run
+```
 
 ## 5. Build
 
