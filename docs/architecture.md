@@ -1,6 +1,6 @@
 # kukdoo-koo: Phase 1 Architecture and Implementation Plan
 
-Status: **Approved 2026-12-31.** Phase 2 (project setup) is complete. Decisions made during setup are marked *(Phase 2)*.
+Status: **Approved 2026-12-31.** Phases 2 (project setup) and 3 (core task management) are complete. Decisions made along the way are marked *(Phase 2)* or *(Phase 3)*.
 Date: 2026-12-31
 
 Contents:
@@ -405,7 +405,7 @@ Base path: `/api/v1`. JSON throughout. Errors use **RFC 9457 Problem Details** (
 ### Tasks
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/tasks` | Query: `view=today\|tomorrow\|upcoming\|overdue\|completed\|attention\|inbox\|all`, `from`, `to`, `priority` (multi), `categoryId` (multi), `status` (multi), `q` (search), `page`, `size`, `sort` |
+| GET | `/tasks` | Query: `view=today\|tomorrow\|upcoming\|overdue\|completed\|attention\|attention_other\|inbox\|all`, `from`, `to`, `priority` (multi), `categoryId` (multi), `status` (multi), `q` (search), `page`, `size`, `sort` |
 | GET | `/tasks/{id}` | detail, including reminders and recurrence info |
 | POST | `/tasks` | create. Body may include client `id` (UUID); a repeated `id` returns the existing task (idempotent) |
 | PATCH | `/tasks/{id}` | partial update. `If-Match: <version>` returns **409** with the current server copy on conflict |
@@ -420,6 +420,15 @@ Base path: `/api/v1`. JSON throughout. Errors use **RFC 9457 Problem Details** (
 | POST | `/tasks/{id}/organise` | Inbox to PENDING with `{title, date?, time?, priority, categoryId?, ...}` |
 | GET | `/tasks/{id}/history` | timeline |
 | GET / PUT | `/tasks/{id}/reminders` | list / replace the reminder set (`[{kind, offsetMinutes}]` or `[{kind:'CUSTOM', fireAt}]`) |
+
+*(Phase 3)* Behaviour settled during implementation:
+- `sort` is `SCHEDULE`, `PRIORITY`, `TITLE`, `NEWEST` or `RECENTLY_COMPLETED`. Search (`q`) covers title, description and notes.
+- In `PATCH`, a field left out is unchanged and `null` clears it. Clearing the date clears the time.
+- Closed tasks must be reopened before they can be edited or rescheduled (409 otherwise). Repeating the same closing action is not an error.
+- Giving a task its first date is an update, not a reschedule. Postponing means a later day, or a later time on the same day.
+- `duplicate` copies the content and schedule but starts with fresh counters, status and history.
+- On the dashboard, "Upcoming" starts after tomorrow, and "Also needs attention" (`attention_other`) leaves out overdue and carried-forward tasks because other sections list them. The "Total" count leaves out Inbox items.
+- Still to come from the table above: `organise` (Phase 4), `keep-pending` and `reminders` (Phase 6), `history` (Phase 8; the records are already written).
 
 ### Inbox
 | Method | Path | Notes |

@@ -1,0 +1,47 @@
+<header>
+  <h1>{{ label() }}</h1>
+  @if (tasks.value(); as page) {
+    <span class="count">{{ page.totalItems }} {{ page.totalItems === 1 ? 'task' : 'tasks' }}</span>
+  }
+</header>
+
+<kk-task-filter-bar [filters]="filters()" [showStatus]="view() === 'all'" (filtersChange)="apply($event)" />
+
+<mat-progress-bar mode="indeterminate" [class.idle]="!tasks.loading()" aria-label="Loading tasks" />
+
+@if (tasks.error(); as message) {
+  <div class="empty" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>{{ message }}</p>
+    <button mat-stroked-button (click)="tasks.reload()">Try again</button>
+  </div>
+} @else if (tasks.value(); as page) {
+  @if (page.items.length) {
+    <ul class="kk-task-list">
+      @for (task of page.items; track task.id) {
+        <li><kk-task-item [task]="task" /></li>
+      }
+    </ul>
+    @if (page.totalItems > page.size) {
+      <mat-paginator
+        [length]="page.totalItems"
+        [pageSize]="page.size"
+        [pageIndex]="page.page"
+        [hidePageSize]="true"
+        (page)="goTo($event.pageIndex)"
+        aria-label="Task pages"
+      />
+    }
+  } @else if (filtered()) {
+    <div class="empty">
+      <mat-icon aria-hidden="true">search_off</mat-icon>
+      <p>No tasks match your search or filters.</p>
+      <button mat-stroked-button (click)="apply({})">Clear them</button>
+    </div>
+  } @else {
+    <div class="empty">
+      <mat-icon aria-hidden="true">{{ icon() }}</mat-icon>
+      <p>{{ emptyText() }}</p>
+    </div>
+  }
+}

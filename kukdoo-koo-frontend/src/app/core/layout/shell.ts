@@ -10,6 +10,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { BrandLogo } from '../../shared/brand/brand-logo';
+import { TaskActions } from '../../shared/task-actions';
 import { AuthService } from '../auth/auth.service';
 import { APP_CONFIG } from '../config/app-config';
 import { NAV_ITEMS } from './nav-items';
@@ -28,6 +29,7 @@ export class Shell {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   protected readonly appName = inject(APP_CONFIG).appName;
+  protected readonly actions = inject(TaskActions);
   protected readonly navItems = NAV_ITEMS;
   protected readonly user = this.auth.user;
   protected readonly isHandset = toSignal(

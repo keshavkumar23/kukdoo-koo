@@ -31,6 +31,8 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+    format:
+      date: iso
 
 server:
   port: 8080
